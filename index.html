@@ -30,6 +30,7 @@
         div.movie div.movie-img {width: 200px; height: auto; min-height: 200px; cursor: pointer;}
         div.movie div.movie-img img {width: 100%; height: 200px; object-fit: cover;}
         div.movie div.title {text-align: center; overflow: hidden; text-overflow: ellipsis; width: 200px; white-space: nowrap; }
+        div.movie div.title.wrap {overflow: visible; text-overflow: clip; white-space: normal;}
         div.movie div.info {width: 200px; font-size: 11px; text-align: center;}
         div.movie div.overview {max-height: 90px; overflow-y: auto; margin-top: 5px; text-align: left;}
         div.keyword {display: inline-block; margin: 3px; padding: 5px 8px; background: white; box-shadow: 2px 2px 7px #ccc; font-size: 12px;}
@@ -180,7 +181,7 @@
                    <div class="movie-img">
                         <img src="${poster}" onerror="this.src='files/noimage.png'"/>
                    </div>
-                   <div class="title">
+                   <div class="title wrap">
                        ${esc(movie.title) || "<em>No title</em>"}
                    </div>
                    <div class="info">
@@ -265,6 +266,7 @@
 
 
         let searchResults = [];
+        let lastQuery = "";
 
         const showSearch = (html, query) => {
             document.getElementById('main').innerHTML = html;
@@ -301,6 +303,7 @@
                 })
                 .then(response => {
                     searchResults = response.results || [];
+                    lastQuery = query;
                     showSearch(resultsView(searchResults), query);
                 })
                 .catch(err => {
@@ -315,6 +318,10 @@
             return JSON.parse(localStorage.my_movies).some(m =>
                 m.id !== undefined ? m.id === movie.id
                                    : String(m.title).toLowerCase() === movie.title.toLowerCase());
+        };
+
+        const resultsContr = () => {
+            showSearch(resultsView(searchResults), lastQuery);
         };
 
         const addFromAPIContr = async (movie) => {
@@ -381,7 +388,7 @@
             const heading = "<h2>Keywords" + (movie ? ": " + esc(movie.title) : "") + "</h2>";
             const back = `<div class="actions">
                               <button class="my-keywords">My keywords</button>
-                              <button class="index">Back</button>
+                              <button class="back-results">Back</button>
                           </div>`;
 
             if (typeof TMDB_TOKEN === "undefined") {
@@ -487,6 +494,7 @@
             else if (matchEvent(ev, '.keywords'))        keywordsView (myId(ev));
             else if (matchEvent(ev, '.add-keyword'))     addKeywordToList (ev.target.dataset.keyword);
             else if (matchEvent(ev, '.my-keywords'))     myKeywordsView ();
+            else if (matchEvent(ev, '.back-results'))    resultsContr ();
             else if (matchEvent(ev, '.remove-keyword'))  removeKeywordFromList (myId(ev));
             else if (matchEvent(ev, '.add-from-api')) {
                 const button = ev.target;
