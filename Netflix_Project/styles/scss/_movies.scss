@@ -1,0 +1,115 @@
+// Grid of cards: Movies tab (results) and Profile tab (stored movies)
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+
+    @include respond(tablet) {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+}
+
+.movie {
+    @include card;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+
+    .movie-img {
+        overflow: hidden;
+        border-radius: $radius;
+
+        img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+    }
+
+    &:hover .movie-img img {
+        transform: scale(1.06);
+    }
+
+    .title {
+        margin-top: 8px;
+        text-align: center;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .info {
+        margin-top: 4px;
+        font-size: 11px;
+        text-align: center;
+
+        .overview {
+            max-height: 90px;
+            margin-top: 5px;
+            overflow-y: auto;
+            text-align: left;
+        }
+    }
+
+    .actions {
+        margin-top: auto;
+        padding-top: 10px;
+        text-align: center;
+    }
+
+    &:hover {
+        box-shadow: $shadow-hover;
+    }
+
+    // Drag and drop (Profile tab)
+    .drag-handle {
+        margin-bottom: 6px;
+        padding: 4px;
+        text-align: center;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: $muted;
+        background: $background;
+        border-radius: $radius;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+    }
+
+    &.dragging {
+        z-index: 10;
+        opacity: 0.85;
+        box-shadow: 8px 12px 24px #888;
+
+        .drag-handle {
+            cursor: grabbing;
+        }
+    }
+
+    &.drop-over {
+        outline: 3px dashed $primary;
+    }
+}
+
+.list-actions {
+    margin-top: $gutter;
+}
+
+// Keywords
+.keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.keyword {
+    @include card;
+    padding: 5px 8px;
+    font-size: 12px;
+}

@@ -1,0 +1,37 @@
+// Media query for screens wider than the breakpoint
+@mixin respond($name) {
+    @media (min-width: map-get($breakpoints, $name)) {
+        @content;
+    }
+}
+
+@mixin card {
+    background: $surface;
+    box-shadow: $shadow;
+    border-radius: $radius;
+}
+
+@mixin button-outline($color: $primary) {
+    display: inline-block;
+    margin: 2px;
+    padding: 0 10px;
+    min-height: 32px;
+    color: $color;
+    background: $surface;
+    border: 1px solid $color;
+    border-radius: $radius;
+    font-size: 11px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: ease-in 0.2s all;
+
+    &:hover:not(:disabled) {
+        background: $color;
+        color: $surface;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}

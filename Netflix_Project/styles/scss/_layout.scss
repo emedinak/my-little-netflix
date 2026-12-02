@@ -1,0 +1,34 @@
+// The page fills the screen: the menu on top and the Swiper below it
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.swiper {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+}
+
+section {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: $gutter;
+
+    @include respond(tablet) {
+        padding: 24px 32px;
+    }
+
+    @include respond(desktop) {
+        padding: 32px 48px;
+    }
+
+    .section-content {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}

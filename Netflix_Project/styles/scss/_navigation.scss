@@ -1,0 +1,36 @@
+nav {
+    display: flex;
+    flex: 0 0 $nav-height;
+    align-items: center;
+    justify-content: space-around;
+    height: $nav-height;
+    background: $nav-bg;
+    color: white;
+
+    @include respond(tablet) {
+        justify-content: flex-start;
+        padding: 0 $gutter;
+    }
+
+    a {
+        padding: 8px 14px;
+        color: white;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 13px;
+        border-bottom: 3px solid transparent;
+        transition: ease-in 0.2s all;
+
+        @include respond(tablet) {
+            margin: 0 10px;
+        }
+
+        &:hover {
+            color: lighten($primary, 20%);
+        }
+
+        &.active {
+            border-bottom-color: $primary;
+        }
+    }
+}

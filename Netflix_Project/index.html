@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Navigation</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+    <!-- Navigation: every link is connected to a <section> through its href.
+         navigation-type: how the link navigates ("section" = slide of the Swiper).
+         animation-type:  animation played when the section appears (fade | slide | zoom). -->
+    <nav>
+        <a href="#home"    navigation-type="section" animation-type="fade">Home</a>
+        <a href="#movies"  navigation-type="section" animation-type="slide">Movies</a>
+        <a href="#profile" navigation-type="section" animation-type="zoom">Profile</a>
+    </nav>
+
+    <main class="swiper" id="app-swiper">
+        <div class="swiper-wrapper">
+
+            <!-- First tab: movie search engine -->
+            <section id="home" class="swiper-slide">
+                <div class="section-content">
+                    <h1>Welcome to Netflix</h1>
+                    <div id="search"></div>
+                </div>
+            </section>
+
+            <!-- Second tab: search results -->
+            <section id="movies" class="swiper-slide">
+                <div class="section-content">
+                    <h1>Movies</h1>
+                    <div id="results"><p class="message">Search for a movie in the Home tab to see the results here.</p></div>
+                </div>
+            </section>
+
+            <!-- Third tab: movies stored in localStorage -->
+            <section id="profile" class="swiper-slide">
+                <div class="section-content">
+                    <h1>Your Profile</h1>
+                    <div id="profile-list"></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal window: show, edit, new, keywords and my keywords views are rendered here -->
+    <div id="modal" class="modal" hidden>
+        <div class="modal-backdrop"></div>
+        <div id="modal-content" class="modal-content"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/interactjs@1.10.27/dist/interact.min.js"></script>
+    <script src="./config.js"></script>
+    <script src="./app/Model.js"></script>
+    <script src="./app/Views.js"></script>
+    <script src="./app/Controllers.js"></script>
+    <script src="./app/Navigation.js"></script>
+    <script src="./app/DragDrop.js"></script>
+    <script src="./app/Router.js"></script>
+</body>
+</html>

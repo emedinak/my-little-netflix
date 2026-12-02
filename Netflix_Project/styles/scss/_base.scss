@@ -1,0 +1,33 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Roboto', Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: $text;
+    background: $background;
+}
+
+h1 {
+    margin: 0 0 $gutter;
+    font-size: 22px;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: $primary;
+
+    @include respond(tablet) {
+        font-size: 26px;
+    }
+}
+
+h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: $primary;
+}
+
+p {
+    line-height: 1.4;
+}
